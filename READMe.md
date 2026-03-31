@@ -47,7 +47,7 @@ Laravel will auto-discover the service provider via package auto-discovery.
 
 If auto-discovery is disabled, register the provider manually in `bootstrap/providers.php`:
 ```php
-Vendor\PeVersionReader\PeVersionReaderServiceProvider::class,
+Brstoker\PeVersionReader\PeVersionReaderServiceProvider::class,
 ```
 
 ---
@@ -56,12 +56,12 @@ Vendor\PeVersionReader\PeVersionReaderServiceProvider::class,
 
 ### Basic — auto-detect file type
 ```php
-use Vendor\PeVersionReader\PeVersionReader;
+use Brstoker\PeVersionReader\PeVersionReader;
 
 $reader = app(PeVersionReader::class);
 
-$info = $reader->read('/path/to/firmware.zip');
-$info = $reader->read('/path/to/firmware.exe');
+$info = $reader->read('/path/to/filename.zip');
+$info = $reader->read('/path/to/filename.exe');
 $info = $reader->read('/path/to/library.dll');
 $info = $reader->read('/path/to/driver.sys');
 ```
@@ -69,15 +69,15 @@ $info = $reader->read('/path/to/driver.sys');
 ### Explicit methods
 ```php
 // PE file directly
-$info = $reader->readExe('/path/to/firmware.exe');
+$info = $reader->readExe('/path/to/filename.exe');
 
 // Archive — looks for a PE file matching the archive name in the archive root
-$info = $reader->readZip('/path/to/firmware.zip');
+$info = $reader->readZip('/path/to/filename.zip');
 ```
 
 ### Working with the result
 ```php
-$info = $reader->read('/path/to/firmware.zip');
+$info = $reader->read('/path/to/filename.zip');
 
 if ($info === null) {
     // PE file with matching name was not found inside the archive
@@ -100,10 +100,10 @@ echo $info->productPatch;  // 0
 
 // Metadata
 echo $info->companyName;      // "Acme Corp"
-echo $info->productName;      // "Firmware"
-echo $info->fileDescription;  // "Firmware updater"
-echo $info->originalFilename; // "firmware.exe"
-echo $info->internalName;     // "firmware"
+echo $info->productName;      // "filename"
+echo $info->fileDescription;  // "filename updater"
+echo $info->originalFilename; // "filename.exe"
+echo $info->internalName;     // "filename"
 echo $info->legalCopyright;   // "Copyright (C) 2026"
 echo $info->comments;         // null
 
@@ -132,10 +132,10 @@ $info->toArray();
     ],
 
     'company_name'      => 'Acme Corp',
-    'product_name'      => 'Firmware',
-    'file_description'  => 'Firmware updater',
-    'original_filename' => 'firmware.exe',
-    'internal_name'     => 'firmware',
+    'product_name'      => 'filename',
+    'file_description'  => 'filename updater',
+    'original_filename' => 'filename.exe',
+    'internal_name'     => 'filename',
     'legal_copyright'   => 'Copyright (C) 2026',
     'comments'          => null,
 ]
@@ -151,7 +151,7 @@ The package reads the binary file directly and locates the `VS_VERSION_INFO` res
 
 ### Archives (.zip, .tar.gz)
 
-The package looks for a PE file in the **root of the archive** whose name (without extension) matches the archive name. For example, `firmware.zip` must contain `firmware.exe`, `firmware.dll`, or `firmware.sys` at the root level. Matching is case-insensitive. Once found, the file is extracted to a temporary directory, parsed, and the temp directory is cleaned up automatically.
+The package looks for a PE file in the **root of the archive** whose name (without extension) matches the archive name. For example, `filename.zip` must contain `filename.exe`, `filename.dll`, or `filename.sys` at the root level. Matching is case-insensitive. Once found, the file is extracted to a temporary directory, parsed, and the temp directory is cleaned up automatically.
 
 ### Archives (.rar, .7z)
 
